@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Quiz grátis: sua oficina está lucrando ou só trabalhando? 5 perguntas, resultado na hora."><link rel="canonical" href="https://niljr1.github.io/Ferramentas-0/lifecitylearn/quiz.html"><title>Quiz: sua oficina está lucrando ou só trabalhando? — Life City Learn</title>
+<style>body{font-family:Arial,sans-serif;max-width:620px;margin:40px auto;padding:0 20px;line-height:1.6}button{display:block;width:100%;margin:8px 0;padding:13px;font-size:16px;border:2px solid #111;border-radius:8px;background:#fff;cursor:pointer;text-align:left}a.cta{display:inline-block;background:#111;color:#fff;padding:14px 22px;border-radius:8px;text-decoration:none;font-weight:bold}</style></head><body>
+<h1>Sua oficina está lucrando ou só trabalhando?</h1><div id="q"></div>
+<script>
+var perguntas=[
+["Você sabe quanto vale sua hora de trabalho?",["Sei o número exato","Tenho uma ideia","Nunca calculei"]],
+["No orçamento, você separa peça e mão de obra?",["Sempre","Às vezes","Mando um valor só"]],
+["Custo fixo (aluguel, luz) entra na conta do serviço?",["Entra rateado","Só quando lembro","Não entra"]],
+["Cliente pede desconto. Você…",["Mostro o que está incluso e seguro o preço","Dou um pouco para fechar","Dou o que ele pede"]],
+["No WhatsApp, você termina com próximo passo claro?",["Sempre proponho horário","Às vezes","Espero o cliente voltar"]]];
+var i=0,pontos=0;
+function mostra(){if(i>=perguntas.length){fim();return;}
+var html="<h2>"+(i+1)+"/"+perguntas.length+" — "+perguntas[i][0]+"</h2>";
+perguntas[i][1].forEach(function(op,idx){html+="<button onclick='resp("+idx+")'>"+op+"</button>";});
+q.innerHTML=html;}
+function resp(idx){pontos+=(2-idx);i++;mostra();}
+function fim(){var nivel,txt;
+if(pontos>=8){nivel="Oficina no controle";txt="Você já faz a conta. O próximo passo é modelo pronto para ganhar tempo.";}
+else if(pontos>=4){nivel="Trabalhando muito, sobrando pouco";txt="Faltam partes na sua conta — é aí que o lucro some.";}
+else{nivel="Risco de prejuízo escondido";txt="Preço no chute cobra caro no fim do mês. Comece pela conta em 5 partes.";}
+q.innerHTML="<h2>"+nivel+" ("+pontos+"/10)</h2><p>"+txt+"</p><p><a class='cta' href='https://pay.cakto.com.br/7mtpujv_1561964'>Ver o Pacote completo — R$ 39,99</a></p><p><a href='https://pay.cakto.com.br/bpkt3ow_1558779'>Ou comece pelo Oficina na Mão — R$ 19,90</a></p>";}
+mostra();
+</script><hr><p><a href="calculadora.html">Calculadora grátis</a> · <a href="index.html">Guia de orçamento</a></p></body></html>

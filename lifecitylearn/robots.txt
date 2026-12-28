@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://niljr1.github.io/Ferramentas-0/lifecitylearn/sitemap.xml
